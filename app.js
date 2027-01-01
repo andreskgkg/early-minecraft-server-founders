@@ -19,6 +19,10 @@ function display(){
     const words = normal(item.dataset.terms);
     return terms.every(term => words.includes(term));
   }).sort((a,b) => {
+    if(order==='followers'){
+      const delta=Number(b.dataset.followers||-1)-Number(a.dataset.followers||-1);
+      if(delta) return delta;
+    }
     if(order==='company'){
       const first = names.compare(company(a),company(b));
       if(first) return first;
@@ -32,14 +36,14 @@ function display(){
   results = full ? ordered : [...hero,...ordered];
   const quantity = ordered.length+' '+(ordered.length===1?'person':'people');
   $('#count').textContent=quantity;
-  $('#heading span').textContent=search?'Search results':full?'All profiles':'Featured profiles';
+  $('#heading span').textContent=search?'Search results':full?'All profiles':'Most followed on X';
   document.body.classList.toggle('browsing',full);
-  $('.all-link').textContent=full?'Featured':'All profiles';
+  $('.all-link').textContent=full?'Overview':'86 people';
   $('.all-link').setAttribute('aria-label',full?'Featured profiles':'All profiles');
   $('.all-link').href=full?'#browse':'#directory';
   $('.blank').hidden=!!ordered.length;
   $('.clear').hidden=!query.value;
-  $('#announce').textContent=search?quantity+' found':(full?'All 86 profiles':'3 featured and 83 more profiles');
+  $('#announce').textContent=search?quantity+' found':(full?'All 86 profiles':'2 featured and 84 more profiles');
 }
 function browse(full){
   browsing=full;query.value='';display();
