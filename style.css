@@ -82,14 +82,16 @@ input::-webkit-search-cancel-button{appearance:none}
 .grid.feature{grid-template-columns:repeat(2,minmax(0,1fr))}
 summary{list-style:none;display:block}
 summary::-webkit-details-marker{display:none}
-.photo{display:block;width:100%;aspect-ratio:1.11;position:relative;overflow:hidden;background:#e2e6da;isolation:isolate}
+.org-logo{display:inline-block;width:1.18em;height:1.18em;vertical-align:-.25em;margin-right:.35em;object-fit:contain;border-radius:4px;background:#fff;box-shadow:0 0 0 1px #17251c12}
+.org-logo[src="logos/eskombros.png"]{width:3.35em;background:#182326;padding:0 .22em}
+.photo{display:block;border-radius:8px;width:100%;aspect-ratio:1.11;position:relative;overflow:hidden;background:#e2e6da;isolation:isolate}
 .feature .photo{aspect-ratio:1.79}
 .photo img,.mono{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;object-position:center 38%;transition:scale .35s ease}
-[data-key=dayton-mills] img{transform:scale(1.24);object-position:center 48%;transform-origin:center 59%}
-[data-key=jerome-aceti] img{object-position:center 31%;transform:scale(1.1)}
-[data-key=maddie-wang] img{object-position:center 40%}
-[data-key=max-podkidkin] img{object-fit:contain}
-[data-key=tim-ruscica] img{object-fit:cover}
+[data-key=dayton-mills] .photo img{transform:scale(1.24);object-position:center 48%;transform-origin:center 59%}
+[data-key=jerome-aceti] .photo img{object-position:center 31%;transform:scale(1.1)}
+[data-key=maddie-wang] .photo img{object-position:center 40%}
+[data-key=max-podkidkin] .photo img{object-fit:contain}
+[data-key=tim-ruscica] .photo img{object-fit:cover}
 .plus{position:absolute;right:.85rem;bottom:.85rem;display:grid;place-items:center;background:var(--paper);color:var(--ink);width:2.35rem;box-shadow:0 1px 6px #24371920;aspect-ratio:1;border-radius:50%;transition:background-color .22s,color .22s}
 .feature .plus{width:2.65rem;right:1rem;bottom:1rem}
 .plus svg{width:1.25rem}
@@ -116,7 +118,7 @@ select{appearance:none;background:transparent;font-size:.96875rem;padding:.4rem 
 .compact{display:block}
 .compact article{border-top:1px solid var(--line);padding:.95rem 0}
 .compact summary{display:flex;gap:1.45rem;align-items:center}
-.compact .photo{width:5.6rem;aspect-ratio:1;flex:none}
+.compact .photo{border-radius:6px;width:5.6rem;aspect-ratio:1;flex:none}
 .compact .mono{font-size:2rem}
 .compact .caption{flex:1;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;margin:0;gap:1rem}
 .compact .plus{display:none}
@@ -169,7 +171,7 @@ button:disabled{color:var(--muted);opacity:.75;cursor:default}
 @media(hover:hover){
  .text:hover:not(:disabled),footer a:not(.brand):hover,summary:hover .person{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
  .solid:hover,summary:hover .plus{color:white;background:#123f26}
- summary:hover img{scale:1.035}
+ summary:hover .photo img{scale:1.035}
  .icon:not([aria-pressed=true]):hover{background:#e6eee2}
 }
 
@@ -254,8 +256,8 @@ button:disabled{color:var(--muted);opacity:.75;cursor:default}
 .feature .audience{margin-top:0;grid-column:2;grid-row:1;font-size:1.025rem}
 .feature .caption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:.65rem;margin-top:1.25rem}
 .feature .position{grid-column:1/-1}
-.feature [data-key=jerome-aceti] img{object-position:center 3%;transform:none}
-.feature [data-key=alexandra-botez] img{object-position:center 14%;transform:scale(1.23);transform-origin:51% 45%}
+.feature [data-key=jerome-aceti] .photo img{object-position:center 3%;transform:none}
+.feature [data-key=alexandra-botez] .photo img{object-position:center 14%;transform:scale(1.23);transform-origin:51% 45%}
 .compact .audience{margin:0;justify-self:end}
 .compact .caption{grid-template-columns:1fr 1.2fr auto}
 @media(max-width:64rem){
@@ -275,13 +277,13 @@ button:disabled{color:var(--muted);opacity:.75;cursor:default}
  footer .about{display:flex}
 }
 
-[data-key=alexandra-botez] img{object-position:center 20%;transform:scale(1.4);transform-origin:52% 29%}
-[data-key=ellie-huxtable] img{object-position:center 19%;transform:scale(1.24);transform-origin:64% 34%}
-[data-key=nicolas-vizioli] img{transform:scale(1.2);transform-origin:56% 62%}
-[data-key=jonathan-martin] img{transform:scale(1.18);transform-origin:50% 56%}
-[data-key=max-marchione] img{transform:scale(1.1);transform-origin:50% 18%}
-[data-key=paul-klein] img{background:white}
-[data-key=luke-taylor] img{object-position:center 13%}
-[data-key=adam-guild] img{object-position:center 22%}
-[data-key=grant-wilk] img{background:white}
+[data-key=alexandra-botez] .photo img{object-position:center 20%;transform:scale(1.4);transform-origin:52% 29%}
+[data-key=ellie-huxtable] .photo img{object-position:center 19%;transform:scale(1.24);transform-origin:64% 34%}
+[data-key=nicolas-vizioli] .photo img{transform:scale(1.2);transform-origin:56% 62%}
+[data-key=jonathan-martin] .photo img{transform:scale(1.18);transform-origin:50% 56%}
+[data-key=max-marchione] .photo img{transform:scale(1.1);transform-origin:50% 18%}
+[data-key=paul-klein] .photo img{background:white}
+[data-key=luke-taylor] .photo img{object-position:center 13%}
+[data-key=adam-guild] .photo img{object-position:center 22%}
+[data-key=grant-wilk] .photo img{background:white}
 @media print{.browsing .tools,.view,footer,.actions,.dialog-head,.sort,.plus{display:none}article{break-inside:avoid}.landscape{display:none}}
