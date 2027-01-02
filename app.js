@@ -36,10 +36,11 @@ function display(){
   results = full ? ordered : [...hero,...ordered];
   const quantity = ordered.length+' '+(ordered.length===1?'person':'people');
   $('#count').textContent=quantity;
-  $('#heading span').textContent=search?'Search results':full?'All profiles':'Most followed on X';
+  $('#dir-title').textContent=search?'Search results':full?'All profiles':'More profiles';
+  $('#heading').hidden=full;
   document.body.classList.toggle('browsing',full);
   $('.all-link').textContent=full?'Overview':'86 people';
-  $('.all-link').setAttribute('aria-label',full?'Featured profiles':'All profiles');
+  $('.all-link').setAttribute('aria-label',full?'Overview with featured profiles':'86 people — browse and search all profiles');
   $('.all-link').href=full?'#browse':'#directory';
   $('.blank').hidden=!!ordered.length;
   $('.clear').hidden=!query.value;
@@ -48,8 +49,9 @@ function display(){
 function browse(full){
   browsing=full;query.value='';display();
   history.replaceState(null,'',full?'#directory':'#browse');
-  $('#browse').focus({preventScroll:true});
-  $('#browse').scrollIntoView();
+  const target = full ? $('#directory') : $('#browse');
+  target.focus({preventScroll:true});
+  target.scrollIntoView();
 }
 $('.all-link').addEventListener('click',event=>{
   event.preventDefault();browse(!document.body.classList.contains('browsing'));
