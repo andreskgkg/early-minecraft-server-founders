@@ -29,42 +29,21 @@ svg{flex-shrink:0}
 .solid{background:var(--green);color:white;min-height:2.75rem;border-radius:8px;padding:.4rem 1.22rem}
 .share svg,.copy svg{width:1.15rem}
 .hero{isolation:isolate;position:relative;overflow:hidden;background:#fcf8f0;border-bottom:1px solid #bfc6b8}
-.mast{display:flex;align-items:center;flex-wrap:wrap;gap:min(1.6vw,1.7rem);padding:clamp(1.45rem,2.05vw,2.2rem) 0}
-.mast .brand{font-size:clamp(1rem,1.3vw,1.25rem)}
-.mast .brand:after{content:"";width:1px;height:1.12em;background:#a5aea2;margin-left:min(1vw,1.2rem)}
-.kicker{display:flex;align-items:center;gap:.6rem;color:var(--green)}
-.kicker i{height:3px;width:3px;background:currentColor;border-radius:50%}
-.kicker .label{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:clamp(.675rem,.8vw,.75rem);letter-spacing:.075em}
-h1{order:1;margin-left:-.035em;font:500 min(2.54vw,2.65rem)/1.1 var(--serif);letter-spacing:-.038em;word-spacing:.035em;padding-top:.14em}
-.landscape{position:absolute;right:0;bottom:0;width:min(38vw,calc(50vw - 16rem));height:100%;object-fit:cover;object-position:80% 54%;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#0001 17%,black min(44%,21rem))}
+.mast{padding:clamp(1.25rem,1.9vw,2.05rem) 0}
+h1{margin-left:-.035em;font:500 clamp(2rem,2.54vw,2.65rem)/1.1 var(--serif);letter-spacing:-.038em;word-spacing:.035em;padding-top:.14em}
+.landscape{position:absolute;right:0;bottom:0;width:min(47vw,calc(50vw - 3rem));height:100%;object-fit:cover;object-position:80% 54%;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#0001 17%,black min(44%,21rem))}
 #browse{padding-top:clamp(1.15rem,2.1vw,2.25rem)}
-@media(min-width:56.01rem){
- .kicker{order:2}
- .kicker:before{content:"";height:1.15rem;width:1px;background:#a5aea2;margin-right:min(1vw,1rem)}
-}
 @media(max-width:56rem){
- .mast{gap:.37rem .9rem;padding:.8rem 0 1.15rem}
- .mast .brand:after{margin-left:.55rem}
- .kicker .label{font-size:.7rem}
- h1{width:100%;font-size:clamp(1.3rem,4.15vw,2rem)}
+ .mast{padding:1.15rem 0}
+ h1{font-size:clamp(1.3rem,4.15vw,2rem)}
  .landscape{width:43vw;object-position:80% 53%;mask-image:linear-gradient(90deg,transparent,#0001 16%,black 46%)}
 }
 @media(max-width:35rem){
- .mast{padding:.4rem 0 0;gap:.08rem .7rem}
- .mast .brand:after{margin-left:.28rem}
- .kicker{gap:.46rem}
- .kicker .label{font-size:clamp(.65rem,2.55vw,.7rem);letter-spacing:.045em}
+ .mast{padding:1rem 0 .25rem}
  h1{font-size:clamp(1.25rem,6.48vw,2rem)}
  .landscape{position:relative;order:1;width:100%;height:min(17vw,5rem);object-position:right 53%;mask-image:linear-gradient(180deg,transparent,black 34%)}
  .hero{display:flex;flex-direction:column}
 }
-@media(max-width:23rem){
- .mast{column-gap:.5rem}
- .mast .brand{font-size:.94rem}
- .kicker{gap:.32rem}
- .kicker .label{letter-spacing:.02em}
-}
-
 .label{font:600 .825rem/1.3 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--green)}
 em{color:#2c673f;letter-spacing:-.06em}
 h2,h3{font:500 2.4rem/1.08 var(--serif);letter-spacing:-.04em}
@@ -238,12 +217,14 @@ button:disabled{color:var(--muted);opacity:.75;cursor:default}
 
 .brand{font:600 1.55rem/1 'DM Sans',sans-serif;letter-spacing:-.055em;color:#111;gap:.36em;white-space:nowrap}
 .mark{height:1.85em;width:1.85em;margin-inline:-.53em;flex-shrink:0}
-.kicker a{text-decoration:none}
-.kicker .label:hover{text-decoration:underline;text-underline-offset:.3em}
+.all-link{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--green);text-underline-offset:.24em}
+@media(max-width:42rem){.all-link{font-size:.88rem}.dir-bar{flex-wrap:wrap}}
+@media(max-width:38rem){.all-link{margin-right:auto}}
+@media(max-width:23rem){.dir-bar{column-gap:.38rem}}
 .tools{display:none}
 .browsing .tools{display:flex;align-items:center;gap:.65rem;width:min(26rem,40%)}
 .tools .search{min-width:0}
-@media(max-width:70rem){
+@media(max-width:76rem){
  .browsing .dir-bar{flex-wrap:wrap}
  .browsing .tools{width:100%;order:1}
 }
@@ -286,4 +267,4 @@ button:disabled{color:var(--muted);opacity:.75;cursor:default}
 [data-key=luke-taylor] .photo img{object-position:center 13%}
 [data-key=adam-guild] .photo img{object-position:center 22%}
 [data-key=grant-wilk] .photo img{background:white}
-@media print{.browsing .tools,.view,footer,.actions,.dialog-head,.sort,.plus{display:none}article{break-inside:avoid}.landscape{display:none}}
+@media print{.all-link,.browsing .tools,.view,footer,.actions,.dialog-head,.sort,.plus{display:none}article{break-inside:avoid}.landscape{display:none}}

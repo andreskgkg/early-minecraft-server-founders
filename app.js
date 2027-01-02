@@ -39,8 +39,8 @@ function display(){
   $('#dir-title').textContent=search?'Search results':full?'All profiles':'More profiles';
   $('#heading').hidden=full;
   document.body.classList.toggle('browsing',full);
-  $('.all-link').textContent=full?'Overview':'86 people';
-  $('.all-link').setAttribute('aria-label',full?'Overview with featured profiles':'86 people — browse and search all profiles');
+  $('.all-link').textContent=full?'Back':'Search';
+  $('.all-link').setAttribute('aria-label',full?'Back to featured profiles':'Search all 86 profiles');
   $('.all-link').href=full?'#browse':'#directory';
   $('.blank').hidden=!!ordered.length;
   $('.clear').hidden=!query.value;
@@ -55,6 +55,7 @@ function browse(full){
 }
 $('.all-link').addEventListener('click',event=>{
   event.preventDefault();browse(!document.body.classList.contains('browsing'));
+  if(browsing) query.focus({preventScroll:true});
 });
 query.addEventListener('input',display);
 $('#order').addEventListener('change',display);
